@@ -144,14 +144,21 @@ export const projetos: Projeto[] = [
 
 export const ferramentas = [
   'React',
+  'Next.js',
   'TypeScript',
+  'Node.js',
   'Vite',
   'Three.js',
   'HTML, CSS e JavaScript',
   'Kotlin + Jetpack Compose',
   'Tauri + Python',
+  'Rust',
+  'SQL',
   'Vercel + Neon (Postgres)',
+  'Render',
   'GitHub Pages',
+  'Git',
+  'Docker',
 ];
 
 export const contatos: Contato[] = [
