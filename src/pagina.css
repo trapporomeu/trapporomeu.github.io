@@ -115,15 +115,25 @@
   padding-block: 1.5rem calc(2.5rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--linha);
 }
 .rodape .marca .icone { width: 1.6rem; height: 1.6rem; }
+/* Kamran parado, olhando para frente: a célula do meio (centro) da folha de direções. */
+.mascote-parado {
+  flex: none; width: 2.75rem; height: 2.75rem;
+  background: var(--mascote) 50% 50% / 300% 300% no-repeat;
+}
 .rodape .marca-nome { font-size: 1.05rem; }
 .rodape-credito { margin-left: auto; font-size: 0.875rem; color: var(--texto-3); }
 .rodape-credito a { color: var(--texto-2); font-weight: 600; text-decoration: underline; text-decoration-color: var(--linha); text-underline-offset: 3px; }
 .rodape-credito a:hover { color: var(--texto); text-decoration-color: currentColor; }
 
-/* Telas estreitas: as abas descem para uma segunda linha, de ponta a ponta. */
+/* Celular e tablet: as abas descem para uma segunda linha, centralizadas na página.
+   Se não couberem, ocupam a largura toda e rolam de lado. */
 @media (max-width: 820px) {
   .topo { flex-wrap: wrap; justify-content: space-between; row-gap: 0.6rem; padding-block: 1rem 0.5rem; }
   .faixa { order: 3; flex-basis: 100%; margin-inline: 0; }
+  .faixa ul { width: fit-content; max-width: 100%; margin-inline: auto; }
+}
+@media (max-width: 420px) {
+  .faixa a { padding: 0 0.7rem; font-size: 0.92rem; }
 }
 
 @media (max-width: 640px) {
