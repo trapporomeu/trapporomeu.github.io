@@ -68,6 +68,12 @@ export const projetos: Projeto[] = [
     capa: 'capturas/hub-de-estudos.png',
   },
   {
+    nome: 'Revisio',
+    linha: 'Plataforma online de cursos de idiomas: inglês, espanhol e português, com vitrine de cursos e certificados.',
+    site: 'https://revisio-site.onrender.com/',
+    capa: 'capturas/revisio.png',
+  },
+  {
     nome: 'PenNote',
     linha: 'Cadernos digitais para anotar à mão no tablet ou digitar no computador.',
     capa: 'capturas/pennote.png',
@@ -125,6 +131,13 @@ export const projetos: Projeto[] = [
     site: 'https://tabletenniscounter.vercel.app/',
     codigo: gh('table-tennis'),
     capa: 'capturas/table-tennis.png',
+  },
+  {
+    nome: 'Lançador de Dados',
+    linha: 'De 1 a 40 dados com pontos, números, emojis, textos ou fotos. Funciona sem internet.',
+    site: 'https://trapporomeu.github.io/lancador-de-dados/',
+    codigo: gh('lancador-de-dados'),
+    capa: 'capturas/lancador-de-dados.png',
   },
   // Projeto ainda não pronto: { nome: '…', linha: '…', breve: true },
 ];
