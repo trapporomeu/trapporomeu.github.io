@@ -109,7 +109,7 @@ export const projetos: Projeto[] = [
   {
     nome: 'Flip Pomodoro',
     linha: 'Ciclos de foco e pausa com placas que viram, música lo-fi e a conta do dia.',
-    site: 'https://pomodoro-flip.vercel.app/',
+    site: 'https://trapporomeu.github.io/flip-pomodoro/',
     codigo: gh('flip-pomodoro'),
     capa: 'capturas/flip-pomodoro.png',
   },
