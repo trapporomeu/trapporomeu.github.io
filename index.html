@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Romeu · Portfólio</title>
+    <meta name="description" content="Projetos de código de Romeu Carvalho." />
+    <link rel="icon" type="image/png" href="/icones/laptop-coding.png" />
+    <script>
+      // Tema e movimento antes de pintar, para não piscar.
+      (function () {
+        var r = document.documentElement;
+        var t = localStorage.getItem('tema');
+        if (t !== 'claro' && t !== 'escuro') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+        r.dataset.tema = t;
+        if (localStorage.getItem('movimento') === 'reduzido' || matchMedia('(prefers-reduced-motion: reduce)').matches) r.classList.add('sem-movimento');
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="raiz"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,123 @@
+.pagina { --margem: clamp(1rem, 4vw, 2.5rem); --largura: 76rem; overflow-x: clip; }
+.limite { width: min(100%, var(--largura)); margin-inline: auto; padding-inline: var(--margem); }
+
+/* Cabeçalho preso no alto: marca, botões, abas. */
+.cabecalho {
+  position: sticky; top: 0; z-index: 2; background: var(--fundo); border-bottom: 1px solid var(--linha);
+  padding-top: env(safe-area-inset-top);
+}
+.topo { display: flex; align-items: center; gap: 0.75rem; padding-block: 1.25rem 1rem; }
+.marca { display: inline-flex; align-items: center; gap: 0.6rem; margin-right: auto; text-decoration: none; border-radius: 10px; user-select: none; }
+.marca .icone { width: 2rem; height: 2rem; color: var(--acento); }
+.marca-nome { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em; }
+
+.botao-icone {
+  display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem;
+  border: 0; border-radius: 999px; background: transparent; color: var(--texto-2);
+  transition: background var(--duracao), color var(--duracao);
+}
+.botao-icone:hover { background: var(--botao); color: var(--texto); }
+.botao-icone .icone { width: 1.3rem; height: 1.3rem; }
+
+.faixa ul { display: flex; gap: 0.25rem; padding-block: 0.5rem; overflow-x: auto; scrollbar-width: none; }
+.faixa ul::-webkit-scrollbar { display: none; }
+.faixa a {
+  display: inline-flex; align-items: center; height: 2.5rem; padding: 0 1rem;
+  border-radius: 999px; white-space: nowrap; text-decoration: none;
+  font-weight: 600; font-size: 0.95rem; color: var(--texto-2); user-select: none;
+  transition: background var(--duracao), color var(--duracao);
+}
+.faixa a:hover { background: var(--botao); color: var(--texto); }
+.faixa a[aria-current='true'] { background: var(--botao-hover); color: var(--texto); }
+
+/* Seções. */
+.secoes { display: grid; gap: 2.75rem; padding-block: 2rem 3rem; }
+.secao { scroll-margin-top: calc(var(--topo-fixo, 3.5rem) + 0.75rem); }
+.secao-titulo { display: flex; align-items: center; gap: 0.55rem; margin-bottom: 0.9rem; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.005em; }
+.secao-titulo .icone { width: 1.6rem; height: 1.6rem; color: var(--texto-2); }
+
+/* Sobre: cartão com nome, papel e texto. */
+.sobre { display: grid; gap: 0.6rem; max-width: 42rem; padding: 1.25rem 1.35rem; border-radius: var(--raio); background: var(--botao); }
+.sobre-nome { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; }
+.sobre-papel { font-size: 0.9rem; font-weight: 600; color: var(--texto-3); }
+.sobre p { color: var(--texto-2); }
+
+/* Grade de projetos. */
+.itens { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: 0.5rem; }
+.item {
+  position: relative; display: flex; align-items: center; gap: 0.9rem; height: 100%; min-height: 5.25rem;
+  padding: 0.85rem 1rem 0.85rem 0.85rem; border-radius: var(--raio); background: var(--botao);
+  user-select: none; transition: background var(--duracao), transform var(--duracao);
+}
+.item:has(.item-link:hover) { background: var(--botao-hover); }
+.item:has(.item-link:active) { transform: scale(0.985); }
+/* O link do site cobre o cartão inteiro; o botão "Código" fica por cima dele. */
+.item-link { position: absolute; inset: 0; z-index: 0; border-radius: inherit; }
+.item-texto { display: grid; gap: 0.15rem; min-width: 0; flex: 1; }
+.item-nome { font-weight: 650; line-height: 1.3; }
+.item-linha {
+  font-size: 0.9rem; line-height: 1.4; color: var(--texto-2);
+}
+/* Captura de tela do site: miniatura com cantos arredondados e sombra leve. */
+.item-capa {
+  flex: none; display: grid; place-items: center; width: 6.5rem; aspect-ratio: 4 / 3;
+  border-radius: 10px; overflow: hidden; background: var(--botao-hover); color: var(--texto-3);
+  box-shadow: 0 6px 12px -6px oklch(0.3 0.04 var(--matiz) / 0.35);
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.item-capa img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.item-capa .icone { width: 1.6rem; height: 1.6rem; }
+.item:has(.item-link:hover) .item-capa { transform: translateY(-2px) rotate(-1.5deg); }
+:root[data-tema='escuro'] .item-capa { box-shadow: 0 6px 14px -6px rgb(0 0 0 / 0.6); }
+
+.item-codigo {
+  position: relative; z-index: 1; display: grid; place-items: center; flex: none; align-self: center;
+  width: 2.5rem; height: 2.5rem; border-radius: 999px; color: var(--texto-2);
+  transition: background var(--duracao), color var(--duracao);
+}
+.item-codigo:hover { background: var(--fundo); color: var(--texto); }
+.item-codigo .icone { width: 1.2rem; height: 1.2rem; }
+
+.item.breve { background: var(--botao-apagado); cursor: not-allowed; }
+.item.breve:hover { background: var(--botao-apagado-hover); }
+.item.breve .item-nome, .item.breve .item-linha { color: var(--texto-apagado); }
+.item.breve .item-capa { background: var(--botao-apagado-hover); color: var(--texto-apagado); box-shadow: none; filter: grayscale(1); opacity: 0.7; }
+.item-selo { font-size: 0.75rem; font-weight: 600; color: var(--texto-apagado); }
+
+/* Ferramentas: etiquetas em pílula, sem clique. */
+.etiquetas { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.etiquetas li {
+  display: inline-flex; align-items: center; height: 2.5rem; padding: 0 1rem;
+  border-radius: 999px; background: var(--botao); font-weight: 600; font-size: 0.9rem;
+}
+
+/* Contato: botões em pílula. */
+.contatos { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
+  height: 2.75rem; padding: 0 1.2rem; border: 0; border-radius: 999px;
+  background: var(--botao); font-weight: 600; text-decoration: none; user-select: none;
+  transition: background var(--duracao), transform var(--duracao);
+}
+.botao:hover { background: var(--botao-hover); }
+.botao:active { transform: scale(0.98); }
+.botao .icone { color: var(--texto-2); }
+
+/* Rodapé. */
+.rodape {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem;
+  padding-block: 1.5rem calc(2.5rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--linha);
+}
+.rodape .marca .icone { width: 1.6rem; height: 1.6rem; }
+.rodape .marca-nome { font-size: 1.05rem; }
+.rodape-credito { margin-left: auto; font-size: 0.875rem; color: var(--texto-3); }
+.rodape-credito a { color: var(--texto-2); font-weight: 600; text-decoration: underline; text-decoration-color: var(--linha); text-underline-offset: 3px; }
+.rodape-credito a:hover { color: var(--texto); text-decoration-color: currentColor; }
+
+@media (max-width: 640px) {
+  .topo { padding-block: 1rem 0.75rem; }
+  .faixa ul { padding-block: 0 0.5rem; }
+  .secoes { gap: 2.25rem; padding-block: 1.5rem 3rem; }
+  .item { min-height: 4.75rem; }
+  .item-capa { width: 5.25rem; }
+}
