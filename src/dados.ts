@@ -102,7 +102,7 @@ export const projetos: Projeto[] = [
   {
     nome: 'Flip Clock',
     linha: 'Relógio de mesa em tela cheia, com placas que viram e vários temas.',
-    site: 'https://clock-flip.vercel.app/',
+    site: 'https://trapporomeu.github.io/flip-clock/',
     codigo: gh('flip-clock'),
     capa: 'capturas/flip-clock.png',
   },
@@ -116,7 +116,7 @@ export const projetos: Projeto[] = [
   {
     nome: 'Timer Flip',
     linha: 'Contagem regressiva em horas, minutos e segundos, com música lo-fi.',
-    site: 'https://timer-flip.vercel.app/',
+    site: 'https://trapporomeu.github.io/timer-flip/',
     codigo: gh('timer-flip'),
     capa: 'capturas/timer-flip.png',
   },
