@@ -70,7 +70,6 @@ export const projetos: Projeto[] = [
   {
     nome: 'PenNote',
     linha: 'Cadernos digitais para anotar à mão no tablet ou digitar no computador.',
-    site: 'https://pennote.vercel.app/',
     capa: 'capturas/pennote.png',
   },
   {
