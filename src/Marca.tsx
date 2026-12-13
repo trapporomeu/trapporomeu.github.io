@@ -13,7 +13,7 @@ export function Marca({ nome, titulo = false }: { nome: string; titulo?: boolean
       <div className="marca marca-mascote">
         <Mascot
           className="mascote"
-          size={60}
+          size={76}
           label="Kamran"
           directions={`${base}mascots/kamran-directions.webp`}
           reactions={`${base}mascots/kamran-reactions.webp`}

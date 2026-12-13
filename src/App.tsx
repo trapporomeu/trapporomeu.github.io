@@ -142,11 +142,7 @@ export function App() {
       <header className="cabecalho" ref={cabecalho}>
         <div className="limite topo">
           <Marca nome="Romeu Carvalho" titulo />
-          <button className="botao-icone" type="button" onClick={trocarTema} title={rotuloTema} aria-label={rotuloTema}>
-            <Icone nome={tema === 'escuro' ? 'sun' : 'crescent-moon'} />
-          </button>
-        </div>
-        <nav className="limite faixa" aria-label="Seções">
+          <nav className="faixa" aria-label="Seções">
           <ul ref={faixa}>
             {secoes.map((s) => (
               <li key={s.id}>
@@ -156,7 +152,11 @@ export function App() {
               </li>
             ))}
           </ul>
-        </nav>
+          </nav>
+          <button className="botao-icone tema" type="button" onClick={trocarTema} title={rotuloTema} aria-label={rotuloTema}>
+            <Icone nome={tema === 'escuro' ? 'sun' : 'crescent-moon'} />
+          </button>
+        </div>
       </header>
 
       <main className="limite secoes">
