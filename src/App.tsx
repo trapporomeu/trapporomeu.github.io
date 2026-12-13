@@ -202,9 +202,7 @@ export function App() {
 
       <footer className="limite rodape">
         <Marca nome="Romeu Carvalho" />
-        <p className="rodape-credito">
-          Ícones: Puffy Filled, por <a href="https://icons8.com">Icons8</a>
-        </p>
+        <p className="rodape-credito">© 2026 Romeu Carvalho</p>
       </footer>
     </div>
   );
