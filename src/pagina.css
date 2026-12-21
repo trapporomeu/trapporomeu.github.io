@@ -24,6 +24,32 @@
 .botao-icone:hover { background: var(--botao); color: var(--texto); }
 .botao-icone .icone { width: 1.3rem; height: 1.3rem; }
 
+/* Idioma e tema, lado a lado à direita. */
+.acoes { display: flex; align-items: center; gap: 0.25rem; flex: none; }
+.idioma { position: relative; }
+.botao-idioma {
+  display: inline-flex; align-items: center; gap: 0.35rem; height: 2.75rem; padding: 0 0.85rem 0 0.7rem;
+  border: 0; border-radius: 999px; background: transparent; color: var(--texto-2);
+  font: inherit; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.02em; user-select: none;
+  transition: background var(--duracao), color var(--duracao);
+}
+.botao-idioma:hover, .botao-idioma[aria-expanded='true'] { background: var(--botao); color: var(--texto); }
+.botao-idioma .icone { width: 1.3rem; height: 1.3rem; }
+.lista-idiomas {
+  position: absolute; top: calc(100% + 0.4rem); right: 0; z-index: 3; min-width: 10.5rem;
+  display: grid; gap: 0.15rem; padding: 0.35rem;
+  border-radius: var(--raio); background: var(--flutuante); box-shadow: var(--sombra); border: 1px solid var(--linha);
+}
+.lista-idiomas button {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; width: 100%;
+  height: 2.5rem; padding: 0 0.85rem; border: 0; border-radius: 999px; background: transparent;
+  font: inherit; font-weight: 600; font-size: 0.95rem; color: var(--texto-2); text-align: left;
+  transition: background var(--duracao), color var(--duracao);
+}
+.lista-idiomas button:hover { background: var(--botao); color: var(--texto); }
+.lista-idiomas button[aria-current='true'] { background: var(--botao-hover); color: var(--texto); }
+.lista-idiomas .icone { width: 1.1rem; height: 1.1rem; color: var(--acento); }
+
 .faixa { min-width: 0; margin-inline: auto; }
 .faixa ul { display: flex; gap: 0.25rem; overflow-x: auto; scrollbar-width: none; }
 .faixa ul::-webkit-scrollbar { display: none; }
@@ -127,13 +153,18 @@
 
 /* Celular e tablet: as abas descem para uma segunda linha, centralizadas na página.
    Se não couberem, ocupam a largura toda e rolam de lado. */
-@media (max-width: 820px) {
+@media (max-width: 900px) {
   .topo { flex-wrap: wrap; justify-content: space-between; row-gap: 0.6rem; padding-block: 1rem 0.5rem; }
   .faixa { order: 3; flex-basis: 100%; margin-inline: 0; }
+  .acoes { margin-left: auto; }
   .faixa ul { width: fit-content; max-width: 100%; margin-inline: auto; }
 }
 @media (max-width: 420px) {
   .faixa a { padding: 0 0.7rem; font-size: 0.92rem; }
+  /* Celular estreito: idioma só com o ícone, para caber ao lado do nome. */
+  .acoes { gap: 0; }
+  .botao-idioma { width: 2.75rem; padding: 0; justify-content: center; }
+  .botao-idioma span:not(.icone) { display: none; }
 }
 
 @media (max-width: 640px) {
