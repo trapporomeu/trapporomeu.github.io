@@ -117,9 +117,9 @@ export const projetos: Projeto[] = [
   {
     nome: 'SwordLauncher',
     linha: {
-      en: 'Over 150 versions of Minecraft to play in the browser, with nothing to install.',
-      pt: 'Mais de 150 versões de Minecraft para jogar no navegador, sem instalar.',
-      es: 'Más de 150 versiones de Minecraft para jugar en el navegador, sin instalar nada.',
+      en: '118 versions of Minecraft to play in the browser, with nothing to install.',
+      pt: '118 versões de Minecraft para jogar no navegador, sem instalar.',
+      es: '118 versiones de Minecraft para jugar en el navegador, sin instalar nada.',
     },
     site: 'https://swordlauncher.vercel.app/',
     codigo: gh('sword-launcher'),
