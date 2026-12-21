@@ -79,11 +79,11 @@ export const projetos: Projeto[] = [
     capa: 'capturas/pennote.png',
   },
   {
-    nome: 'Blocário',
+    nome: 'SwordLauncher',
     linha: 'Mais de 150 versões de Minecraft para jogar no navegador, sem instalar.',
-    site: 'https://blocario.vercel.app/',
-    codigo: gh('blocario'),
-    capa: 'capturas/blocario.png',
+    site: 'https://swordlauncher.vercel.app/',
+    codigo: gh('sword-launcher'),
+    capa: 'capturas/swordlauncher.png',
   },
   {
     nome: 'Faith',
