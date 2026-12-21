@@ -57,7 +57,7 @@ export const projetos: Projeto[] = [
   {
     nome: 'Tunebox',
     linha: 'Estúdio de voz com IA no seu computador: clonar vozes, gerar fala e ditar.',
-    site: 'https://tunebox-site.vercel.app/',
+    site: 'https://trapporomeu.github.io/tunebox-site/',
     codigo: gh('tunebox'),
     capa: 'capturas/tunebox.png',
   },
@@ -98,13 +98,6 @@ export const projetos: Projeto[] = [
     capa: 'capturas/paper-generator.png',
   },
   {
-    nome: 'Sintonia',
-    linha: 'Grupos com canais de texto e salas de voz.',
-    site: 'https://sintonia-meet.vercel.app/',
-    codigo: gh('sintonia'),
-    capa: 'capturas/sintonia.png',
-  },
-  {
     nome: 'Flip Clock',
     linha: 'Relógio de mesa em tela cheia, com placas que viram e vários temas.',
     site: 'https://trapporomeu.github.io/flip-clock/',
@@ -128,7 +121,7 @@ export const projetos: Projeto[] = [
   {
     nome: 'Table Tennis',
     linha: 'Placar de pingue-pongue com o celular deitado: pontos, saque e partidas de 1 a 7 sets.',
-    site: 'https://tabletenniscounter.vercel.app/',
+    site: 'https://trapporomeu.github.io/table-tennis/',
     codigo: gh('table-tennis'),
     capa: 'capturas/table-tennis.png',
   },
